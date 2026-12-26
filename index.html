@@ -27,7 +27,7 @@
     "email": "ironbarchile@gmail.com",
     "areaServed": "Región Metropolitana de Santiago, Chile",
     "priceRange": "$$",
-    "sameAs": ["https://www.instagram.com/iron_bar_chile/"],
+    "sameAs": ["https://www.instagram.com/ironbar_chile/"],
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "5.0",
@@ -73,6 +73,112 @@
 
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
+
+
+    /* SCROLL PROGRESS BAR & INTERACTIVE EFFECTS */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 1500;
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--purple));
+      box-shadow: 0 0 12px var(--cyan); transition: width 0.08s linear; pointer-events: none;
+    }
+    .interactive-tilt {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .hero-neon-sign {
+      position: relative; z-index: 2; align-self: center; text-align: center;
+      margin: auto 0; padding: 0.65rem 1.35rem; border-radius: 14px;
+      background: rgba(5, 5, 12, 0.58); backdrop-filter: blur(6px);
+      border: 1.5px solid var(--cyan);
+      box-shadow: 0 0 24px rgba(0,240,255,0.35), inset 0 0 16px rgba(255,0,168,0.22);
+      max-width: 92%; transition: all 0.3s ease;
+    }
+    .hero-neon-sign-text {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 800;
+      font-size: clamp(1.15rem, 2.4vw, 1.65rem); letter-spacing: 0.06em;
+      text-transform: uppercase; color: #fff;
+      text-shadow: 0 0 8px #fff, 0 0 18px var(--cyan), 0 0 32px var(--pink);
+      word-break: break-word;
+    }
+    .hero-sign-input-wrap {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+      margin-bottom: 1.35rem; max-width: 520px;
+    }
+    .hero-sign-input-wrap input {
+      flex: 1; min-width: 210px; background: rgba(16,16,30,0.9);
+      border: 1px solid var(--border-strong); color: var(--text);
+      padding: 0.58rem 0.95rem; border-radius: 999px; font-size: 0.86rem;
+    }
+    .hero-sign-input-wrap input:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 14px rgba(255,0,168,0.25); }
+
+    /* SHAKER INTERACTIVO */
+    .shaker-box {
+      margin-top: 1.5rem; padding: 1.6rem; border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255,0,168,0.08), rgba(0,240,255,0.07), rgba(15,15,26,0.94));
+      border: 1px solid rgba(255,0,168,0.35);
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.6rem; align-items: center;
+    }
+    .shaker-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.45rem 0 0.95rem; }
+    .shaker-chip {
+      padding: 0.42rem 0.85rem; border-radius: 999px; font-size: 0.83rem; font-weight: 600;
+      background: var(--bg-card-2); border: 1px solid var(--border-strong); color: var(--muted);
+      cursor: pointer; transition: all 0.18s;
+    }
+    .shaker-chip:hover, .shaker-chip.active {
+      background: rgba(0,240,255,0.16); color: var(--cyan); border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0,240,255,0.22);
+    }
+    .shaker-stage {
+      text-align: center; padding: 1.25rem; border-radius: 18px;
+      background: rgba(6,6,14,0.75); border: 1px solid var(--border);
+    }
+    .shaker-icon {
+      font-size: 3.6rem; display: inline-block; margin-bottom: 0.5rem;
+      filter: drop-shadow(0 0 18px var(--cyan)); transition: transform 0.2s;
+    }
+    .shaker-icon.shaking { animation: shakerAnim 0.14s ease-in-out 7; }
+    @keyframes shakerAnim {
+      0% { transform: rotate(0deg) translate(0, 0) scale(1.06); }
+      25% { transform: rotate(-18deg) translate(-6px, -6px) scale(1.1); }
+      50% { transform: rotate(18deg) translate(6px, -3px) scale(1.08); }
+      75% { transform: rotate(-14deg) translate(-4px, 4px) scale(1.1); }
+      100% { transform: rotate(0deg) translate(0, 0) scale(1); }
+    }
+
+    /* BARRAS DE PERFIL DE SABOR (MODAL CÓCTEL) */
+    .flavor-meter-row { margin-bottom: 0.65rem; }
+    .flavor-meter-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.25rem; color: var(--muted); }
+    .flavor-meter-head strong { color: var(--text); }
+    .flavor-meter-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .flavor-meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--pink)); transition: width 0.45s cubic-bezier(.2,.8,.2,1); }
+    .drink-card-actions { display: flex; gap: 0.45rem; align-items: center; }
+    .drink-card-actions .btn { flex: 1; }
+    .btn-detail-icon { flex: 0 0 auto !important; padding: 0.44rem 0.72rem; }
+
+    /* REACCIÓN ÚTIL EN RESEÑAS + BUSCADOR COBERTURA */
+    .review-footer { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn-helpful {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 999px; padding: 0.24rem 0.68rem; font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s;
+    }
+    .btn-helpful:hover, .btn-helpful.liked {
+      border-color: var(--cyan); color: var(--cyan); background: rgba(0,240,255,0.12);
+    }
+    .coverage-search {
+      max-width: 480px; margin: 0 auto 1.4rem;
+    }
+    .coverage-search input {
+      width: 100%; padding: 0.72rem 1.1rem; border-radius: 999px;
+      background: var(--bg-card); border: 1px solid var(--border-strong); color: var(--text); font-size: 0.9rem;
+    }
+    .coverage-search input:focus { outline: none; border-color: var(--cyan); }
+    .floating-bar.pop { animation: floatPop 0.32s ease; }
+    @keyframes floatPop { 0%{transform:translateX(-50%) scale(1)} 50%{transform:translateX(-50%) scale(1.08)} 100%{transform:translateX(-50%) scale(1)} }
+    @media (max-width: 820px) { .shaker-box { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      @keyframes floatPop { 0%{transform:scale(1)} 50%{transform:scale(1.04)} 100%{transform:scale(1)} }
+    }
 
     /* SCROLL REVEAL */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s cubic-bezier(.2,.7,.2,1), transform 0.6s cubic-bezier(.2,.7,.2,1); }
@@ -658,6 +764,7 @@
   </style>
 </head>
 <body>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- ================= PUBLIC VIEW ================= -->
   <div id="public-view">
@@ -693,7 +800,7 @@
       <a href="#cobertura" onclick="toggleMobileMenu()">Cobertura Santiago y RM</a>
       <a href="#galeria" onclick="toggleMobileMenu()">Galería & Reseñas Reales</a>
       <a href="#disponibilidad" onclick="toggleMobileMenu()">Calendario de Disponibilidad</a>
-      <a href="https://www.instagram.com/iron_bar_chile/" target="_blank" rel="noopener" onclick="toggleMobileMenu()">Instagram @iron_bar_chile</a>
+      <a href="https://www.instagram.com/ironbar_chile/" target="_blank" rel="noopener" onclick="toggleMobileMenu()">Instagram @ironbar_chile</a>
       <a href="#cotizador" onclick="toggleMobileMenu()" style="color:var(--cyan);font-weight:700;">Cotizar en 3 Pasos →</a>
     </div>
 
@@ -711,6 +818,11 @@
             <button type="button" class="led-dot" style="background:linear-gradient(135deg,#ffb300,#ff2a5f);color:#ffb300;" onclick="setLedTheme('sunset',this)" aria-label="Sunset Fuego"></button>
             <button type="button" class="led-dot" style="background:linear-gradient(135deg,#00e676,#00e5ff);color:#00e676;" onclick="setLedTheme('emerald',this)" aria-label="Esmeralda Club"></button>
             <button type="button" class="led-dot" style="background:linear-gradient(135deg,#c77dff,#ff4d94);color:#c77dff;" onclick="setLedTheme('vip',this)" aria-label="Púrpura VIP"></button>
+          </div>
+
+          <div class="hero-sign-input-wrap">
+            <input type="text" id="hero-sign-input" maxlength="34" placeholder="✨ Escribe tu evento en el letrero LED (ej: Cumple Sofi)" oninput="updateHeroNeonSign(this.value)" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="applySignToQuote()">Usar en cotización</button>
           </div>
 
           <div class="hero-cta">
@@ -731,6 +843,9 @@
             <span style="color:#fbbf24;">★★★★★</span>
             <span>5.0 en Google</span>
           </a>
+          <div class="hero-neon-sign" id="hero-neon-sign">
+            <div class="hero-neon-sign-text" id="hero-neon-sign-text">IRON BAR • TU FIESTA</div>
+          </div>
           <div class="hero-visual-overlay">
             <span class="tag tag-pink" style="margin-bottom:0.45rem;">BARRA MÓVIL & PRODUCCIÓN</span>
             <h3 style="margin-bottom:0.35rem;">Matrimonios, Cumpleaños y Corporativos</h3>
@@ -907,6 +1022,39 @@
           </div>
         </div>
 
+
+        <!-- COCTELERA INTERACTIVA (SHAKER LAB) -->
+        <div class="shaker-box">
+          <div>
+            <span class="tag tag-pink">COCTELERA INTERACTIVA</span>
+            <h3 style="margin:0.4rem 0 0.35rem;">Agita tu trago ideal en vivo</h3>
+            <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.9rem;">Combina tu destilado favorito con el perfil de sabor que más te gusta y agita la coctelera para encontrar el match exacto en nuestra carta.</p>
+            <small style="color:var(--cyan);font-weight:700;">1. Elige la base:</small>
+            <div class="shaker-chips" id="shaker-base-chips">
+              <button type="button" class="shaker-chip active" onclick="pickShaker('base','pisco',this)">🍇 Pisco</button>
+              <button type="button" class="shaker-chip" onclick="pickShaker('base','ron',this)">🏝️ Ron</button>
+              <button type="button" class="shaker-chip" onclick="pickShaker('base','vodka',this)">❄️ Vodka</button>
+              <button type="button" class="shaker-chip" onclick="pickShaker('base','aperitivo',this)">🥂 Spritz / Gin</button>
+              <button type="button" class="shaker-chip" onclick="pickShaker('base','sinalcohol',this)">🌿 Sin Alcohol</button>
+            </div>
+            <small style="color:var(--cyan);font-weight:700;">2. Elige la vibra:</small>
+            <div class="shaker-chips" id="shaker-vibe-chips">
+              <button type="button" class="shaker-chip active" onclick="pickShaker('vibe','citrico',this)">🍋 Cítrico</button>
+              <button type="button" class="shaker-chip" onclick="pickShaker('vibe','frutal',this)">🥭 Frutal</button>
+              <button type="button" class="shaker-chip" onclick="pickShaker('vibe','refrescante',this)">🧊 Refrescante</button>
+              <button type="button" class="shaker-chip" onclick="pickShaker('vibe','intenso',this)">🔥 Intenso</button>
+            </div>
+            <button type="button" class="btn btn-pink" id="btn-shake-drink" onclick="shakeCocktail()">🍸 ¡Agitar Coctelera!</button>
+          </div>
+          <div class="shaker-stage">
+            <div class="shaker-icon" id="shaker-icon">🍸</div>
+            <div id="shaker-output">
+              <strong style="font-size:1.05rem;color:var(--cyan);">Tu coctelera está lista</strong>
+              <p style="font-size:0.85rem;color:var(--muted);margin-top:0.3rem;">Elige base + vibra y presiona <strong>¡Agitar Coctelera!</strong> para descubrir tu trago recomendado.</p>
+            </div>
+          </div>
+        </div>
+
         <!-- SIMULADOR EN VIVO -->
         <div class="sim-box">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.8rem;">
@@ -1036,6 +1184,9 @@
           <span class="sec-kicker">Cobertura Región Metropolitana</span>
           <h2 class="sec-title">Llegamos a tu casa, salón o parcela</h2>
           <p class="sec-sub">Toca tu comuna o sector para cargarlo directo en el cotizador y calcular el traslado de forma transparente.</p>
+        </div>
+        <div class="coverage-search">
+          <input type="text" id="coverage-filter-input" placeholder="🔎 Busca tu comuna o sector (ej: Providencia, Pirque, Maipú)..." oninput="filterCoverageComunas(this.value)" />
         </div>
         <div class="coverage-grid">
           <div class="coverage-card">
@@ -1368,13 +1519,34 @@
         <strong style="color:var(--text);font-family:'Space Grotesk',sans-serif;letter-spacing:0.08em;font-size:1.1rem;">IRON <span style="color:var(--pink);">BAR</span> CHILE</strong>
         <p style="margin:0.5rem 0;">WhatsApp: +56 9 5162 7981 • Correo: ironbarchile@gmail.com • Santiago, Chile</p>
         <div class="social-row">
-          <a href="https://www.instagram.com/iron_bar_chile/" target="_blank" rel="noopener" class="btn btn-ig btn-sm">Instagram @iron_bar_chile</a>
+          <a href="https://www.instagram.com/ironbar_chile/" target="_blank" rel="noopener" class="btn btn-ig btn-sm">Instagram @ironbar_chile</a>
           <a href="https://share.google/4xE8KHokJDoLk3Ub9" target="_blank" rel="noopener" class="btn btn-outline btn-sm">★ 5.0 en Google</a>
           <a href="https://wa.me/56951627981?text=Hola%20Iron%20Bar!%20Quisiera%20cotizar%20un%20evento" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp Directo</a>
         </div>
         <p style="font-size:0.8rem;">Gerencia: Karen Valeska Godoy Rocha & Emmanuel Alberto López Tamayo</p>
       </div>
     </footer>
+
+    <!-- MODAL DETALLE DE CÓCTEL -->
+    <div class="modal-backdrop" id="drink-detail-modal" onclick="if(event.target===this) closeDrinkDetail()">
+      <div class="modal-box" style="max-width:470px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+          <span class="tag tag-cyan" id="dd-cat">Categoría</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeDrinkDetail()">✕</button>
+        </div>
+        <h3 id="dd-title" style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;margin-bottom:0.35rem;"></h3>
+        <p id="dd-ing" style="font-size:0.92rem;color:var(--muted);margin-bottom:1rem;"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1.1rem;" id="dd-meta"></div>
+        <div style="background:var(--bg-card-2);border:1px solid var(--border);border-radius:14px;padding:1rem;margin-bottom:1.15rem;">
+          <small style="color:var(--cyan);font-weight:700;display:block;margin-bottom:0.65rem;">PERFIL DE SABOR IRON BAR</small>
+          <div id="dd-meters"></div>
+        </div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-pink" id="dd-toggle-btn" style="flex:1;" onclick="toggleDrinkFromDetail()">+ Agregar al Cotizador</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openSimilarDrink()">🎲 Ver uno similar</button>
+        </div>
+      </div>
+    </div>
 
     <!-- LIGHTBOX GALERÍA -->
     <div class="lightbox-overlay" id="lightbox-modal" onclick="if(event.target===this) closeLightbox()">
@@ -2045,7 +2217,10 @@
               ${bodyHtml}
               ${tagHtml}
             </div>
-            <small style="color:var(--cyan);font-weight:600;">— ${r.Autor}${r.Evento ? ' · ' + r.Evento : ''}</small>
+            <div class="review-footer">
+              <small style="color:var(--cyan);font-weight:600;">— ${r.Autor}${r.Evento ? ' · ' + r.Evento : ''}</small>
+              <button type="button" class="btn-helpful ${isReviewLiked(r.ID_Resena) ? 'liked' : ''}" onclick="toggleReviewHelpful('${r.ID_Resena}')">👏 Útil (${getReviewHelpfulCount(r.ID_Resena)})</button>
+            </div>
           </div>`;
       }).join("");
     }
@@ -2168,19 +2343,28 @@
               <p>${d.Ingredientes || ''}</p>
               <div class="flavor-tags">${flavors.map(f => `<span class="flavor-pill">${f}</span>`).join("")}</div>
             </div>
-            <button type="button" class="btn ${isSel ? 'btn-pink' : 'btn-outline'} btn-sm" onclick="toggleDrink('${nm.replace(/'/g, "\\'")}')">
-              ${isSel ? '✓ En tu Cotizador' : '+ Agregar al Cotizador'}
-            </button>
+            <div class="drink-card-actions">
+              <button type="button" class="btn ${isSel ? 'btn-pink' : 'btn-outline'} btn-sm" onclick="toggleDrink('${nm.replace(/'/g, "\\'")}')">
+                ${isSel ? '✓ En tu Cotizador' : '+ Agregar'}
+              </button>
+              <button type="button" class="btn btn-outline btn-sm btn-detail-icon" title="Ver perfil de sabor" onclick="openDrinkDetail('${nm.replace(/'/g, "\\'")}')">👁</button>
+            </div>
           </div>`;
       }).join("") || `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">No se encontraron tragos con ese criterio.</p>`;
     }
 
     function toggleDrink(name) {
-      if (selectedDrinks.includes(name)) selectedDrinks = selectedDrinks.filter(x => x !== name);
+      const adding = !selectedDrinks.includes(name);
+      if (!adding) selectedDrinks = selectedDrinks.filter(x => x !== name);
       else selectedDrinks.push(name);
       renderCarta();
       updateSummary();
       drawRoulette();
+      if (adding) {
+        const fb = document.getElementById("floating-drinks-bar");
+        if (fb) { fb.classList.remove("pop"); void fb.offsetWidth; fb.classList.add("pop"); }
+        showToast(`🍸 ${name} agregado a tu cotizador`);
+      }
     }
 
     // =========================================================================
@@ -3636,6 +3820,198 @@
         setTimeout(() => openConvocatoriaModal(evParam), 250);
       }
     })();
+
+    // =========================================================================
+    // 12. INTERACTIVIDAD AVANZADA (LETRERO LED, SHAKER, FICHA CÓCTEL, TILT, SCROLL)
+    // =========================================================================
+    function updateHeroNeonSign(val) {
+      const el = document.getElementById("hero-neon-sign-text");
+      if (!el) return;
+      const clean = (val || "").trim();
+      el.textContent = clean ? clean.toUpperCase() : "IRON BAR • TU FIESTA";
+    }
+
+    function applySignToQuote() {
+      const inp = document.getElementById("hero-sign-input");
+      const val = (inp ? inp.value : "").trim();
+      const notas = document.getElementById("q-notas");
+      if (!val) return showToast("Escribe primero el nombre de tu evento en el letrero LED.");
+      if (notas && !notas.value.includes(val)) {
+        notas.value = `Evento: ${val}` + (notas.value ? " | " + notas.value : "");
+      }
+      updateSummary();
+      goWizardStep(1);
+      document.getElementById("cotizador").scrollIntoView({ behavior: "smooth" });
+      showToast(`"${val}" cargado en tu cotización`);
+    }
+
+    let shakerState = { base: "pisco", vibe: "citrico" };
+    function pickShaker(kind, val, btn) {
+      shakerState[kind] = val;
+      const parent = btn.closest(".shaker-chips");
+      if (parent) parent.querySelectorAll(".shaker-chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function shakeCocktail() {
+      const icon = document.getElementById("shaker-icon");
+      const btn = document.getElementById("btn-shake-drink");
+      const out = document.getElementById("shaker-output");
+      if (!icon || !out) return;
+      btn.disabled = true;
+      icon.classList.remove("shaking");
+      void icon.offsetWidth;
+      icon.classList.add("shaking");
+      out.innerHTML = `<strong style="color:var(--pink);">Agitando con hielo... 🧊✨</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:0.25rem;">Buscando tu match perfecto en la carta Iron Bar</p>`;
+
+      setTimeout(() => {
+        btn.disabled = false;
+        const pub = getPublicCarta();
+        const aperitivoRx = /spritz|aperol|ramazzotti|germain|gin|negroni/;
+        const baseMatch = pub.filter(d => {
+          const b = ((d.Base_Principal || "") + " " + (d.Nombre_Coctel || "") + " " + (d.Tipo || "")).toLowerCase();
+          if (shakerState.base === "sinalcohol") return b.includes("sin alcohol");
+          if (shakerState.base === "pisco") return b.includes("pisco");
+          if (shakerState.base === "ron") return b.includes("ron");
+          if (shakerState.base === "vodka") return b.includes("vodka");
+          if (shakerState.base === "aperitivo") return aperitivoRx.test(b);
+          return true;
+        });
+        const pool = baseMatch.length ? baseMatch : pub;
+        const vibeRx = {
+          citrico: /sour|limón|limonada|caipi|margarita/i,
+          frutal: /maracuy|mango|berr|piña|coco/i,
+          refrescante: /menta|pepino|albahaca|jengibre|mule|mojito/i,
+          intenso: /negroni|jack|jäger|tequila|ramazzotti|chardonnay/i
+        }[shakerState.vibe];
+        const vibePool = pool.filter(d => vibeRx.test((d.Nombre_Coctel || "") + " " + (d.Ingredientes || "")));
+        const finalPool = vibePool.length ? vibePool : pool;
+        const pick = finalPool[Math.floor(Math.random() * finalPool.length)];
+        if (!pick) return;
+
+        burstConfetti();
+        const isSel = selectedDrinks.includes(pick.Nombre_Coctel);
+        const safeNm = pick.Nombre_Coctel.replace(/'/g, "\\'");
+        out.innerHTML = `
+          <span class="tag tag-cyan" style="margin-bottom:0.4rem;">${pick.Categoria}</span>
+          <h4 style="font-size:1.22rem;color:#fff;margin-bottom:0.25rem;">${pick.Nombre_Coctel}</h4>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0.75rem;">${pick.Ingredientes || ''}</p>
+          <div style="display:flex;gap:0.45rem;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn ${isSel ? 'btn-success' : 'btn-cyan'} btn-sm" onclick="toggleDrink('${safeNm}');shakeResultRefresh('${safeNm}')">${isSel ? '✓ En tu Cotizador' : '+ Sumar a mi barra'}</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDrinkDetail('${safeNm}')">Ver perfil</button>
+          </div>`;
+      }, 950);
+    }
+
+    function shakeResultRefresh(nm) {
+      const btn = document.querySelector("#shaker-output .btn-cyan, #shaker-output .btn-success");
+      if (!btn) return;
+      const isSel = selectedDrinks.includes(nm);
+      btn.className = `btn ${isSel ? 'btn-success' : 'btn-cyan'} btn-sm`;
+      btn.textContent = isSel ? "✓ En tu Cotizador" : "+ Sumar a mi barra";
+    }
+
+    let currentDetailDrink = null;
+    function getFlavorScores(d) {
+      const t = ((d.Nombre_Coctel || "") + " " + (d.Ingredientes || "") + " " + (d.Categoria || "")).toLowerCase();
+      const isNoAlc = String(d.Tipo || "").toLowerCase().includes("sin alcohol");
+      return [
+        { label: "❄️ Frescura", val: /menta|pepino|albahaca|jengibre|limonada|mojito|mule|spritz/.test(t) ? 92 : 74 },
+        { label: "🍋 Acidez / Cítrico", val: /sour|limón|limonada|caipi|margarita|maracuy/.test(t) ? 88 : 52 },
+        { label: "🥭 Dulzor / Frutal", val: /mango|piña|coco|berries|maracuy|honey|colada|daikiri/.test(t) ? 84 : /negroni/.test(t) ? 35 : 58 },
+        { label: "🔥 Intensidad Alcohólica", val: isNoAlc ? 0 : /negroni|jack|jäger|tequila|caipi/.test(t) ? 88 : /spritz/.test(t) ? 55 : 72 }
+      ];
+    }
+
+    function openDrinkDetail(name) {
+      const d = (DB.Carta_Recetario || []).find(x => x.Nombre_Coctel === name);
+      if (!d) return;
+      currentDetailDrink = d;
+      document.getElementById("dd-cat").textContent = d.Categoria || "Iron Bar";
+      document.getElementById("dd-title").textContent = d.Nombre_Coctel;
+      document.getElementById("dd-ing").textContent = d.Ingredientes || "";
+      const isNoAlc = String(d.Tipo || "").toLowerCase().includes("sin alcohol");
+      document.getElementById("dd-meta").innerHTML = `
+        <span class="tag ${isNoAlc ? 'tag-green' : 'tag-pink'}">${d.Tipo || 'Con Alcohol'}</span>
+        <span class="tag tag-cyan">Base: ${d.Base_Principal || 'Artesanal'}</span>
+        <span class="tag tag-amber">🧊 ${d.Hielo || 'Cubo'}</span>`;
+      const scores = getFlavorScores(d);
+      document.getElementById("dd-meters").innerHTML = scores.map(s => `
+        <div class="flavor-meter-row">
+          <div class="flavor-meter-head"><span>${s.label}</span><strong>${s.val}%</strong></div>
+          <div class="flavor-meter-bar"><div class="flavor-meter-fill" style="width:${s.val}%;"></div></div>
+        </div>`).join("");
+      const btn = document.getElementById("dd-toggle-btn");
+      const isSel = selectedDrinks.includes(d.Nombre_Coctel);
+      btn.textContent = isSel ? "✓ Quitar del Cotizador" : "+ Agregar al Cotizador";
+      btn.className = "btn " + (isSel ? "btn-success" : "btn-pink");
+      document.getElementById("drink-detail-modal").classList.add("open");
+    }
+
+    function closeDrinkDetail() {
+      document.getElementById("drink-detail-modal").classList.remove("open");
+    }
+
+    function toggleDrinkFromDetail() {
+      if (!currentDetailDrink) return;
+      toggleDrink(currentDetailDrink.Nombre_Coctel);
+      openDrinkDetail(currentDetailDrink.Nombre_Coctel);
+    }
+
+    function openSimilarDrink() {
+      if (!currentDetailDrink) return;
+      const pub = getPublicCarta().filter(x => x.Nombre_Coctel !== currentDetailDrink.Nombre_Coctel);
+      const sameCat = pub.filter(x => x.Categoria === currentDetailDrink.Categoria);
+      const pool = sameCat.length ? sameCat : pub;
+      if (pool.length) openDrinkDetail(pool[Math.floor(Math.random() * pool.length)].Nombre_Coctel);
+    }
+
+    function filterCoverageComunas(query) {
+      const q = (query || "").trim().toLowerCase();
+      document.querySelectorAll("#cobertura .comuna-chip").forEach(chip => {
+        const match = !q || chip.textContent.toLowerCase().includes(q);
+        chip.style.display = match ? "inline-block" : "none";
+      });
+    }
+
+    const HELPFUL_KEY = "IRONBAR_REVIEW_HELPFUL_V1";
+    let helpfulMap = JSON.parse(localStorage.getItem(HELPFUL_KEY) || "{}");
+    function isReviewLiked(id) { return Boolean(helpfulMap[id]); }
+    function getReviewHelpfulCount(id) {
+      const base = id === "GG-001" ? 4 : id === "GG-002" ? 6 : id === "GG-003" ? 5 : 3;
+      return base + (helpfulMap[id] ? 1 : 0);
+    }
+    function toggleReviewHelpful(id) {
+      helpfulMap[id] = !helpfulMap[id];
+      localStorage.setItem(HELPFUL_KEY, JSON.stringify(helpfulMap));
+      renderPublicReviews();
+    }
+
+    function initScrollProgressAndTilt() {
+      const bar = document.getElementById("scroll-progress");
+      window.addEventListener("scroll", () => {
+        if (!bar) return;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+      }, { passive: true });
+
+      if (window.matchMedia("(hover: hover)").matches) {
+        document.querySelectorAll(".service-card, .pack-card, .step-card").forEach(card => {
+          card.classList.add("interactive-tilt");
+          card.addEventListener("mousemove", (e) => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `perspective(700px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+          });
+        });
+      }
+    }
+    initScrollProgressAndTilt();
+
   </script>
 </body>
 </html>
